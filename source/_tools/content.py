@@ -597,7 +597,7 @@ RELATED = {
  "hospitality": ["ai-customer-support-whatsapp-south-africa", "ai-lead-capture-follow-up-automation", "how-to-start-automating-my-business"],
  "how": ["how-to-start-automating-my-business", "ai-automation-cost-small-business-south-africa", "custom-ai-system-vs-off-the-shelf", "connect-business-software-automation-south-africa"],
 }
-UPDATED = ("2026-11-27", "27 November 2026")
+UPDATED = ("2026-12-14", "14 December 2026")
 
 # H2 for the "systems for this industry" section — written per industry so it reads naturally
 IND_SYS_H2 = {

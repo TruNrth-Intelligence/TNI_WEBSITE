@@ -249,7 +249,8 @@ def related(key):
 '''
 
 def updated_line():
-    return f'<p class="updated">Last updated <time datetime="{UPDATED[0]}">{UPDATED[1]}</time></p>'
+    # Not shown on the page; the date lives in the schema (dateModified) for search engines.
+    return ""
 
 # ───────────────────────── system page ─────────────────────────
 def system_page(k):
