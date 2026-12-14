@@ -61,7 +61,8 @@ NAV_ITEMS = [("/", "Home", "home"), ("/systems/", "Systems", "systems"), ("/indu
              ("/how-it-works", "How it works", "how"), ("/about", "About", "about"), ("/blog/", "Insights", "blog")]
 
 def nav(current, dark_start=True):
-    li = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if k == current else ""}>{t}</a></li>' for h, t, k in NAV_ITEMS)
+    cur_attr = ' aria-current="page"'
+    li = "".join(f'<li><a href="{h}"{cur_attr if k == current else ""}>{t}</a></li>' for h, t, k in NAV_ITEMS)
     mi = "".join(f'<li><a href="{h}">{t}</a></li>' for h, t, k in NAV_ITEMS)
     cta = "#form" if current == "contact" else "/contact"
     return f'''<header class="nav{" over-dark" if dark_start else ""}" id="top">
@@ -444,6 +445,7 @@ def home_page():
     inds = "".join(ind_card(k, i + 1, [""," d1"," d2"," d3"][i % 4]) for i, k in enumerate(IND_ORDER))
     main, n = re.subn(r'(<div class="ind-grid">\n)(.*?)(  </div>\n  <p class="band-more)', lambda m: m.group(1) + inds + m.group(3), main, count=1, flags=re.S)
     assert n == 1, "industry grid not found in home template"
+    if len(SYS_ORDER) % 3 != 1: main = main.replace('<div class="sys-next span-2 ', '<div class="sys-next ')
     main = main.replace('href="/#contact" data-open-modal', 'href="/contact" data-open-modal')
     main = main.replace('<a class="btn btn-light" href="#systems">See the systems</a>', '<a class="btn btn-light" href="/systems/">See the systems</a>')
     return h + '<body>\n<a class="skip-link" href="#main">Skip to content</a>\n' + \
@@ -460,11 +462,12 @@ JOBS = [("Orders arrive on WhatsApp and someone retypes them", "rasie"), ("Stock
         ("Supplier invoices matched to POs by hand", "cobi"), ("Project margins only known at month-end", "cobi"),
         ("Purchases approved on WhatsApp, POs typed afterwards", "signet"), ("Vendor contracts signed on paper and lost", "signet"),
         ("Registers and job cards added up before every pay run", "rick"), ("Overtime the client won't pay back, found after payday", "rick"),
-        ("Which land to plant next is decided from memory, in the bakkie", "agriplan"), ("The co-op order is placed from a guess, not the plan", "agriplan"), ("Tools signed out in a book, found missing at stocktake", "tooltag"), ("FICA and mandate dates copied into a diary that drifts", "prime")]
+        ("Which land to plant next is decided from memory, in the bakkie", "agriplan"), ("The co-op order is placed from a guess, not the plan", "agriplan"), ("The herd in a notebook, the costs in a shoebox", "oubaas"), ("Diesel logbooks for the SARS rebate rebuilt at year-end", "oubaas"), ("Tools signed out in a book, found missing at stocktake", "tooltag"), ("FICA and mandate dates copied into a diary that drifts", "prime")]
 
 def index_systems():
     path = "/systems/"; trail = [("Home", "/"), ("Systems", path)]
     cards = "".join(sys_card(k, DELAYS[i % 3]) for i, k in enumerate(SYS_ORDER))
+    NEXT_SPAN = " span-2" if len(SYS_ORDER) % 3 == 1 else ""
     rows = "".join(f'<tr><td>{esc(j)}</td><td><a href="/systems/{k}"><span class="sys-code" style="--acc:{SYSTEMS[k]["acc"]}">{SYSTEMS[k]["code"]}</span> {esc(SYSTEMS[k]["name"])}</a></td></tr>' for j, k in JOBS)
     schema = [ORG_NODE,
               {"@type": "CollectionPage", "@id": SITE + path, "url": SITE + path, "name": "Business systems built by TruNrth Intelligence",
@@ -479,18 +482,18 @@ def index_systems():
     {crumbs_html(trail)}
     <p class="eyebrow">What we've built</p>
     <h1 class="h1 sub-h1">Business software and automation <em>systems we've built</em></h1>
-    <p class="subhero-lead answer">TruNrth Intelligence has built ten business systems in Middelburg, Mpumalanga: depot and distribution software, crop planning and farm management, meeting minutes, accounting practice management, quarry operations, project finance, workshop tool-store control, financial adviser practice management, procurement and timesheets. Each one replaced admin someone did by hand, and each is adapted to how the next business works.</p>
-    <div class="hero-actions"><a class="btn btn-light" href="#all">See all ten</a><a class="text-link" href="#which">Which one fits my problem? →</a></div>
+    <p class="subhero-lead answer">TruNrth Intelligence has built eleven business systems in Middelburg, Mpumalanga: depot and distribution software, crop planning, livestock and whole-farm management, meeting minutes, accounting practice management, quarry operations, project finance, workshop tool-store control, financial adviser practice management, procurement and timesheets. Each one replaced admin someone did by hand, and each is adapted to how the next business works.</p>
+    <div class="hero-actions"><a class="btn btn-light" href="#all">See all eleven</a><a class="text-link" href="#which">Which one fits my problem? →</a></div>
   </div>
 </section>
 
 <section class="band" id="all" aria-labelledby="all-title">
   <div class="band-head">
-    <div><p class="eyebrow reveal">Ten systems</p><h2 class="h2 reveal d1" id="all-title">Ten systems <em>and what each one does</em></h2></div>
+    <div><p class="eyebrow reveal">Eleven systems</p><h2 class="h2 reveal d1" id="all-title">Eleven systems <em>and what each one does</em></h2></div>
     <p class="lead reveal d2">Open any system to see the problem it solved, how it works step by step, and the screens with demo data.</p>
   </div>
   <div class="sys-grid">
-{cards}    <div class="sys-next span-2 reveal d1" data-nav="dark">
+{cards}    <div class="sys-next{NEXT_SPAN} reveal d1" data-nav="dark">
       <div><p class="eyebrow">Next</p><h3>Your operation, <em>next.</em></h3></div>
       <p>Every system here began with one conversation about where the admin piles up. Tell us where yours does.</p>
       <a class="btn btn-light" href="/contact" data-open-modal>Start a conversation</a>
@@ -510,7 +513,7 @@ def index_systems():
 </main>
 """
     return head("Business Systems We've Built | TruNrth Intelligence",
-                "Ten business systems built by TruNrth Intelligence in Mpumalanga: distribution, crop planning, meetings, accounting, quarries, project finance, tool stores, adviser practices, procurement and payroll.",
+                "Eleven business systems built in Mpumalanga: distribution, crop planning, farm management, meetings, accounting, quarries, projects, tools, advisers, payroll.",
                 path, schema, og_title="Systems that run the work | TruNrth Intelligence") + body + tail()
 
 def index_industries():
@@ -618,24 +621,46 @@ def how_page():
 # ───────────────────────── About + Contact ─────────────────────────
 AREAS = ["Middelburg", "eMalahleni (Witbank)", "Secunda", "Belfast", "Hendrina", "Bethal", "Ermelo", "Standerton", "Lydenburg", "Mbombela (Nelspruit)"]
 SYS_JOB = {"rasie": "depot and distribution", "matty": "meeting minutes", "aria": "accounting practice management", "ora": "quarry and construction operations",
-           "cobi": "project finance and job costing", "signet": "procurement and approvals", "rick": "timesheets and overtime", "agriplan": "crop planning and farm management", "tooltag": "tool-store and workshop control", "prime": "financial adviser practice management"}
+           "cobi": "project finance and job costing", "signet": "procurement and approvals", "rick": "timesheets and overtime", "agriplan": "crop planning and farm management", "oubaas": "livestock and whole-farm management", "tooltag": "tool-store and workshop control", "prime": "financial adviser practice management"}
 
-def ph(text):  # visible placeholder that Daniel must fill before go-live
+# Systems listed on the About page that have no system page (yet). job=None shows a yellow placeholder.
+ABOUT_EXTRA = []
+
+def ph(text):  # visible yellow placeholder for copy still to be supplied before go-live
     return f'<mark class="ph">[{esc(text)}]</mark>'
 
 def about_page():
     path = "/about"; trail = [("Home", "/"), ("About", path)]
     sys_li = "".join(f'<li><a href="/systems/{k}"><span class="sys-code" style="--acc:{SYSTEMS[k]["acc"]}">{SYSTEMS[k]["code"]}</span><span>{esc(SYS_JOB[k].capitalize())} software</span><span class="link-arrow">See the system</span></a></li>' for k in SYS_ORDER)
-    facts = [("Company", "TruNrth Intelligence"), ("Based in", "Middelburg, Mpumalanga, South Africa"), ("Owner", "Daniel Griesel"),
-             ("Founded", None), ("Serving", "Mpumalanga, Gauteng and clients across South Africa"), ("Languages", "English and Afrikaans"),
-             ("Hours", "Monday–Friday, 09:00–17:00"), ("Contact", '<a href="mailto:admin@trunrth.co.za">admin@trunrth.co.za</a> · <a href="tel:+27823030857">082 303 0857</a>')]
-    fr = "".join(f'<div><dt>{a}</dt><dd>{b if b is not None else ph("Daniel: year founded")}</dd></div>' for a, b in facts)
-    schema = [ORG_NODE | {"founder": {"@id": SITE + "/about#daniel"}, "knowsLanguage": ["en", "af"]},
-              {"@type": "Person", "@id": SITE + "/about#daniel", "name": "Daniel Griesel", "jobTitle": "Owner",
-               "worksFor": {"@id": ORG}, "workLocation": {"@type": "Place", "name": "Middelburg, Mpumalanga, South Africa"}},
-              {"@type": "AboutPage", "@id": SITE + path, "url": SITE + path, "name": "About TruNrth Intelligence", "about": {"@id": ORG},
+    sys_li += "".join(f'<li><a href="/contact"><span class="sys-code" style="--acc:{x["acc"]}">{x["code"]}</span><span>{esc(x["job"].capitalize()) + " software" if x["job"] else ph(x["code"].title() + ": what it does, in 3–5 words")}</span><span class="link-arrow">Ask about it</span></a></li>' for x in ABOUT_EXTRA)
+    all_codes = [SYSTEMS[k]["code"] for k in SYS_ORDER] + [x["code"] for x in ABOUT_EXTRA]
+    NUM = {7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen"}
+    n_sys = NUM.get(len(all_codes), str(len(all_codes)))
+    facts = [("Company", "TruNrth Intelligence"), ("Based in", "Middelburg, Mpumalanga, South Africa"),
+             ("What we build", "Bespoke business software and automation systems"),
+             ("Industries", ", ".join(INDUSTRIES[k]["name"] for k in IND_ORDER)),
+             ("Serving", "Mpumalanga, Gauteng and clients across South Africa"), ("Languages", "English and Afrikaans"),
+             ("Hours", "Monday–Friday, 09:00–17:00"), ("Contact", '<a href="mailto:admin@trunrth.co.za">admin@trunrth.co.za</a> · <a href="tel:+27823030857">082 303 0857</a>'),
+             ("LinkedIn", '<a href="https://www.linkedin.com/company/trunrth-intelligence" rel="noopener">TruNrth Intelligence</a>')]
+    fr = "".join(f'<div><dt>{a}</dt><dd>{b}</dd></div>' for a, b in facts)
+    about_faq = [
+        ("What does TruNrth Intelligence do?", f"TruNrth Intelligence builds bespoke business software and automation systems for South African companies. Each system takes over a business's repetitive admin — orders, delivery notes, invoices, SARS correspondence, timesheets, approvals — and connects to the tools the business already uses. {n_sys.capitalize()} systems are running in South African businesses today."),
+        ("Where is TruNrth Intelligence based?", "TruNrth Intelligence is based in Middelburg, Mpumalanga, South Africa. It works with businesses across Mpumalanga — including eMalahleni, Secunda, Ermelo and Mbombela — and in Gauteng and the rest of South Africa, on site for discovery and rollout and remotely for the rest."),
+        ("Which industries does TruNrth Intelligence build software for?", "TruNrth Intelligence builds software for " + ", ".join(INDUSTRIES[k]["name"].lower() for k in IND_ORDER[:-1]) + " and " + INDUSTRIES[IND_ORDER[-1]]["name"].lower() + ". The industry matters less than the pattern: if people retype the same information every day, it can be automated."),
+        ("Does TruNrth Intelligence use artificial intelligence?", "Only where it is literally the best tool for the job, such as reading handwritten delivery notes or transcribing a meeting in Afrikaans and English. Prices, totals, approvals and business rules always come from the client's own data and settings."),
+        ("Is TruNrth Intelligence software off the shelf?", "No. Every TruNrth Intelligence system is built around how the business actually works, using building blocks proven in the systems already running. Where an off-the-shelf tool fits the need better than a custom build, TruNrth Intelligence says so."),
+    ]
+    sys_items = [{"@type": "ListItem", "position": i + 1, "url": f"{SITE}/systems/{k}",
+                  "name": f'{SYSTEMS[k]["code"]} — {SYS_JOB[k]} software'} for i, k in enumerate(SYS_ORDER)]
+    sys_items += [{"@type": "ListItem", "position": len(sys_items) + i + 1, "name": x["code"] + (f' — {x["job"]} software' if x["job"] else "")} for i, x in enumerate(ABOUT_EXTRA)]
+    schema = [{**ORG_NODE, "slogan": "Intelligence for the Visionary", "knowsLanguage": ["en", "af"],
+               "description": "TruNrth Intelligence is a software company in Middelburg, Mpumalanga, building bespoke business software and automation systems for South African companies.",
+               "knowsAbout": ["Custom business software", "Business process automation", "WhatsApp order automation"] + [f"{SYS_JOB[k].capitalize()} software" for k in SYS_ORDER],
+               "areaServed": [{"@type": "State", "name": "Mpumalanga"}, {"@type": "State", "name": "Gauteng"}, {"@type": "Country", "name": "South Africa"}]},
+              {"@type": "AboutPage", "@id": SITE + path, "url": SITE + path, "name": "About TruNrth Intelligence", "about": {"@id": ORG}, "mainEntity": {"@id": ORG},
                "isPartOf": {"@id": SITE + "/#website"}, "breadcrumb": {"@id": SITE + path + "#breadcrumb"}, "inLanguage": "en-ZA", "dateModified": UPDATED[0]},
-              crumbs_schema(path, trail)]
+              {"@type": "ItemList", "@id": SITE + path + "#systems", "name": "Systems built by TruNrth Intelligence", "itemListElement": sys_items},
+              crumbs_schema(path, trail), faq_schema(about_faq, path)]
     body = f"""{nav("about")}
 <main id="main">
 <section class="subhero ind" data-nav="dark">
@@ -643,7 +668,7 @@ def about_page():
     {crumbs_html(trail)}
     <p class="eyebrow">About us</p>
     <h1 class="h1 sub-h1">About <em>TruNrth Intelligence</em></h1>
-    <p class="subhero-lead answer">TruNrth Intelligence is a software company in Middelburg, Mpumalanga, owned by Daniel Griesel. It builds bespoke business software and automation systems for South African companies — depots and distributors, accounting practices, quarries and construction groups, farms and agri suppliers — so their people spend less time on admin and more on the work that grows the business.</p>
+    <p class="subhero-lead answer">TruNrth Intelligence is a software company in Middelburg, Mpumalanga. It builds bespoke business software and automation systems for South African companies — depots and distributors, accounting practices, quarries and construction groups, farms and agri suppliers — so their people spend less time on admin and more on the work that grows the business.</p>
   </div>
 </section>
 
@@ -652,23 +677,12 @@ def about_page():
     <div><p class="eyebrow reveal">What we do</p><h2 class="h2 reveal d1" id="what-title">What TruNrth Intelligence <em>does</em></h2></div>
     <div class="prose reveal d2">
       <p>We map how work actually moves through a business — every hand-off, every re-type, every place an order or a document waits — and build a system around it. The system takes over the repetitive admin, connects to the accounting package, WhatsApp and spreadsheets the business already uses, and leaves people with the exceptions that need a person.</p>
-      <p>Every system is bespoke, but none starts from scratch: the ten systems below are running in South African businesses today, and their building blocks carry over to the next one.</p>
+      <p>Every system is bespoke, but none starts from scratch: the {n_sys} systems below are running in South African businesses today, and their building blocks carry over to the next one.</p>
     </div>
   </div>
 </section>
 
-<section class="band alt" aria-labelledby="who-title">
-  <div class="split">
-    <div><p class="eyebrow reveal">Who is behind it</p><h2 class="h2 reveal d1" id="who-title">Who is behind <em>TruNrth</em></h2></div>
-    <div class="prose reveal d2">
-      <p><strong>Daniel Griesel</strong> owns and runs TruNrth Intelligence from Middelburg. {ph("Daniel: 2–3 sentences — your background, why you started TruNrth, how long you have been building business systems, and one system you are proud of and why.")}</p>
-      <p>{ph("Optional: a photo of Daniel (or the team) at work, 1200 px wide.")}</p>
-      <p><a class="link-arrow" href="https://www.linkedin.com/company/trunrth-intelligence" rel="noopener">TruNrth Intelligence on LinkedIn</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="band" aria-labelledby="built-title">
+<section class="band alt" aria-labelledby="built-title">
   <p class="eyebrow reveal">What we've built</p>
   <h2 class="h2 reveal d1" id="built-title">Systems we have <em>built and run</em></h2>
   <ul class="carry about-sys reveal d2">{sys_li}</ul>
@@ -686,20 +700,20 @@ def about_page():
   </div>
 </section>
 
-<section class="band alt" aria-labelledby="facts-title">
+<section class="band" aria-labelledby="facts-title">
   <div class="split">
     <div><p class="eyebrow reveal">At a glance</p><h2 class="h2 reveal d1" id="facts-title">TruNrth Intelligence <em>at a glance</em></h2>
       <p class="lead reveal d2">We work across Mpumalanga — {", ".join(AREAS)} — and with businesses in Gauteng and the rest of South Africa.</p></div>
     <dl class="hood reveal d2">{fr}</dl>
   </div>
-  {updated_line()}
 </section>
 
+{faq_block(about_faq, 'Questions about <em>TruNrth Intelligence</em>', "", updated_line())}
 {contact_band()}
 </main>
 """
     return head("About TruNrth Intelligence | Software Company, Middelburg",
-                "TruNrth Intelligence is a software company in Middelburg, Mpumalanga, owned by Daniel Griesel, building bespoke business systems for South African companies.",
+                "TruNrth Intelligence is a software company in Middelburg, Mpumalanga, building bespoke business software and automation systems for South African companies.",
                 path, schema, geo=True, og_title="About TruNrth Intelligence") + body + tail()
 
 def contact_page():

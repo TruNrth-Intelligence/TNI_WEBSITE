@@ -187,6 +187,34 @@ SYSTEMS = {
        ("Can RICK apply our own overtime rules?","Yes. Overtime rules are set per pay code — for example job overtime, travel, yard and standby — and RICK applies them exactly as configured for every worker."),
        ("What are own-pocket hours?","Hours worked that the client does not pay back — travel, yard time or standby your contract doesn't recover. RICK flags them per worker before payroll, so you can see the cost before it's paid."),
        ("Does RICK work for seasonal or contract workers?","Yes. RICK builds timesheets from the paperwork each worker produces, so it suits seasonal, contract and permanent teams alike.")]),
+"oubaas": dict(
+  code="OUBAAS", name="Farm Management Intelligence", h1="Oubaas — Livestock, Cropping & Farm Management",
+  acc="#A8643F", industry="Agriculture",
+  tagline="Vee · Saaiery · Arbeid · Koste · Livestock, crops, labour and costs on one screen",
+  title="Oubaas — Farm Management Software | TruNrth",
+  desc="Oubaas is farm management software: daily tasks, WhatsApp from the field, costs and margins per section, the herd, the lands and the SARS diesel register.",
+  card_sentence="The whole farm on one screen: the day's tasks, the herd, the lands, the costs and the diesel logbook \u2014 with workers reporting in on WhatsApp.",
+  card_bullets=["Tasks handed out from the farming year, done on a tap","Costs and margins per section \u2014 per head and per hectare","Herd, lands, labour, stock and the SARS diesel register"],
+  card_alt="Oubaas farm overview in English: urgent items such as an expired vehicle licence and a sick animal, today's tasks per worker, the weather and market prices",
+  sentence="A farm management system for mixed cattle and crop farms \u2014 for the farmer who wants to know what has to happen today, what each section costs and earns, and where every animal, hectare and litre of diesel is, without a stack of notebooks.",
+  problem=["On a mixed farm the information lives in five places: the herd in a notebook, the lands in the farmer's head, the costs in a shoebox of invoices, the workers' hours on a register, and the diesel logbook \u2014 if there is one \u2014 in the bakkie. Tasks are handed out by phone call in the morning and nobody can say at noon which ones are done.",
+           "At the end of the season nobody can say what the cattle earned against the crops once diesel, wages and insurance are split between them. And when SARS asks for both diesel logbooks to support the rebate, they have to be rebuilt from memory."],
+  steps=[("Day planned","The day's work handed out from the farming year.","Pick a task from the season template \u2014 dip, dose, wean, plant, put out winter lick \u2014 or say it out loud, assign it to a worker and set it to repeat. Oubaas points out what is still open and what is due this season, and every finished task is kept in a knowledge base you can search later."),
+         ("WhatsApp in","Workers report from the field on WhatsApp.","A worker sends a message in Afrikaans or English \u2014 a sick cow, 6 tons of LAN delivered, diesel filled \u2014 and Oubaas records it against the right animal, item or asset, and replies. Anything incomplete waits for a person. Costs, sales and tasks for someone else are only taken from the farmer's own number."),
+         ("Costs split","Every cost booked, every section's margin live.","Invoices are captured and each line allocated to cattle, cropping or shared. Shared costs such as diesel, wages and insurance are split by hectares or a fixed percentage, so the margin per head and per hectare is always current."),
+         ("Herd counted","The herd from the ear-tag list, camp by camp.","Live numbers come from the herd list \u2014 every animal with its ear tag. Calvings, deaths, sick animals, calving and weaning rates and the marketing pipeline update as they are logged. An existing herd spreadsheet comes in as it is."),
+         ("Lands measured","Every land: what went on it and what came off it.","Each land shows its crop, cultivar, hectares, sprays and fertiliser, tons harvested and yield against target, with cost and margin per hectare. Cultivar and field performance compare one season with the next."),
+         ("Ask Oubaas","Assets, diesel logbooks \u2014 and answers from the farm's own data.","The asset register keeps every vehicle and implement with its value, services, licences and cost. Both SARS diesel logbooks \u2014 purchases and storage, usage per asset \u2014 build themselves. Ask a question such as what diesel cost this season, and the answer comes from the farm's own records.")],
+  result=[("No notebooks","The herd, lands, costs and logbooks in one place"),("Margin per section","Cattle and cropping, per head and per hectare"),("Logbooks ready","Both SARS diesel logbooks kept as the work happens")],
+  built_with="Bilingual farm web app (Afrikaans and English), WhatsApp integration, invoice capture, herd and land registers, cost allocation, SARS diesel logbooks",
+  ai_for=None, automates="handing out and repeating tasks, recording WhatsApp reports from workers, allocating invoice lines and shared costs, updating herd numbers and keeping both diesel logbooks",
+  ai_not_for="prices, costs, head counts and rebate figures \u2014 always from your own invoices, herd list and logbooks; the rebate is confirmed with your accountant",
+  trailer=None, industries=["agriculture"],
+  faq=[("What does Oubaas manage on a farm?","Oubaas brings the daily tasks, costs and income, livestock and stud, cropping, sales, assets and licences, labour and inventory of a mixed cattle and crop farm into one system, in Afrikaans or English. It can run more than one farm."),
+       ("Can farm workers use Oubaas on WhatsApp?","Yes. Workers send messages about animals, stock, diesel and their own tasks in Afrikaans or English, and Oubaas records each one against the right animal, item or asset and replies. Costs, sales and tasks for other people are only accepted from the farmer's own number."),
+       ("How does Oubaas split shared costs between cattle and crops?","Costs such as diesel, wages and insurance can be marked as shared and are split between the cattle and cropping sections by hectares or by a fixed percentage. The split flows through to the margin per head and per hectare."),
+       ("Does Oubaas keep the SARS diesel logbooks?","Yes. Oubaas keeps both logbooks SARS asks for to support the diesel rebate: purchases and storage, and usage per vehicle or implement. It shows an estimated rebate, which you confirm with your accountant."),
+       ("Can I bring my existing herd list into Oubaas?","Yes. Save the herd spreadsheet as CSV and upload it. Oubaas works out which column is which, with Afrikaans or English headings, and you check it before it comes in. Uploading the same file again updates the herd instead of duplicating it.")]),
 "agriplan": dict(
   code="AGRIPLAN", name="Crop Planning Intelligence", h1="AgriPlan — Land, Planting & Input Planning",
   acc="#2E8B57", industry="Agriculture",
@@ -290,9 +318,9 @@ INDUSTRIES = {
             ("Farm-gate deliveries and weighbridge tickets","Loads go out on handwritten tickets that come back crumpled, late, or not at all."),
             ("Seasonal labour timesheets","Registers and piece-work sheets for seasonal teams are added up by hand before every pay run."),
             ("The farm in the farmer's head","Which camp the weaners are in, what RV16 yielded after a late planting, what the rain gauge read — known, but written nowhere the next person can find.")],
-  systems=["agriplan","rasie","tooltag","ora","rick"],
+  systems=["agriplan","oubaas","rasie","tooltag","ora","rick"],
   local="Agriculture runs on relationships and on the season. We come out to the farm or the depot for discovery, we work in Afrikaans and English, and we build for the realities you know: load shedding, WhatsApp as the order book, VAT on inputs and SARS on the payroll.",
-  faq=[("What farm software does TruNrth Intelligence build?","TruNrth Intelligence builds AgriPlan, a bilingual crop-planning system that puts every land on the map with its crop, cultivar, seed, fertiliser and chemicals, ToolTag for the workshop tool store, and order, stock, delivery and timesheet systems for farms, co-ops and agri-input suppliers. Typical systems take WhatsApp orders in Afrikaans, track input stock such as fertiliser and lime across depots, read weighbridge and delivery tickets, and turn seasonal labour registers into timesheets."),
+  faq=[("What farm software does TruNrth Intelligence build?","TruNrth Intelligence builds AgriPlan, a bilingual crop-planning system that puts every land on the map with its crop, cultivar, seed, fertiliser and chemicals, Oubaas, a farm management system for mixed cattle and crop farms, ToolTag for the workshop tool store, and order, stock, delivery and timesheet systems for farms, co-ops and agri-input suppliers. Typical systems take WhatsApp orders in Afrikaans, track input stock such as fertiliser and lime across depots, read weighbridge and delivery tickets, and turn seasonal labour registers into timesheets."),
        ("Can farmers keep ordering on WhatsApp?","Yes. Farmers keep ordering the way they already do, by WhatsApp in Afrikaans or English. The system reads each message, creates the order and replies with an order number, and flags anything unclear for a person instead of guessing."),
        ("Do you work with farms outside Middelburg?","Yes. TruNrth Intelligence is based in Middelburg and works with agricultural businesses across Mpumalanga — Highveld and Lowveld — and throughout South Africa. Discovery usually happens on the farm or at the depot; most building and support is remote."),
        ("Can the system handle returns and short deliveries?","Yes. Client returns, credit notes and short deliveries reported by the driver are recorded against the order, and the stock goes back to the right agent or depot automatically. Month-end reconciliation already includes them."),
@@ -452,7 +480,7 @@ INDUSTRIES = {
 }
 
 IND_ORDER = ["agriculture","logistics-distribution","mining-construction","accounting-practices","financial-advisers","medical-practices","manufacturing","retail-wholesale","hospitality"]
-SYS_ORDER = ["rasie","agriplan","matty","aria","ora","cobi","tooltag","prime","signet","rick"]
+SYS_ORDER = ["rasie","agriplan","oubaas","matty","aria","ora","cobi","tooltag","prime","signet","rick"]
 
 
 # ─── SEO / AEO layer (27 Nov 2026) ───────────────────────────────────────────────
@@ -483,6 +511,9 @@ SYS_SEO = {
  "agriplan": dict(title="Crop Planning & Farm Management Software, South Africa | AgriPlan",
    h1="Crop-planning software that puts every land on the map \u2014 and every input on the land",
    answer="AgriPlan is crop-planning and farm-management software built by TruNrth Intelligence in Middelburg, Mpumalanga. Every land is drawn on the map; click one and see its crop, cultivar, seed, fertiliser, chemicals and every job on the programme. It tracks planting progress per farm against the best planting date, tells the farm manager which land to plant next and why, checks the store against the season's plan with the shortfall priced, and prints a planning, chemical and work pack per farm \u2014 in Afrikaans or English. Built for operations with hundreds of lands across several farms."),
+ "oubaas": dict(title="Farm Management Software, South Africa | Oubaas",
+   h1="Farm management software for livestock, crops, labour and costs",
+   answer="Oubaas is farm management software built by TruNrth Intelligence in Middelburg, Mpumalanga, for mixed cattle and crop farms. It hands out the day's tasks, takes workers' reports on WhatsApp, splits every cost between cattle and cropping with the margin per head and per hectare, and keeps the herd, the lands, labour and both SARS diesel logbooks — in Afrikaans or English."),
  "tooltag": dict(title="Tool Store & Workshop Tool Tracking Software, South Africa | ToolTag",
    h1="Tool-store software where a worker taps a wristband \u2014 and the manager always knows who holds what",
    answer="ToolTag is tool-store and workshop control software built by TruNrth Intelligence in Middelburg, Mpumalanga. Workers tap a wristband at a self-service kiosk to take and return tools; the storeman manages stock and custody behind a PIN; and the manager sees who is holding what, which returns are overdue, today's movements and which consumables are below reorder level. It runs per site and per client with no shared data, and keeps working offline. Built for farm workshops, mines, plants and contractors."),
@@ -493,7 +524,7 @@ SYS_SEO = {
 
 IND_SEO = {
  "agriculture": dict(
-   answer="TruNrth Intelligence builds software and automation for farms, co-ops and agri-input suppliers in Mpumalanga and across South Africa. AgriPlan, our crop-planning system, puts every land on the map with its crop, cultivar, seed, fertiliser and chemicals, in Afrikaans or English; ToolTag runs the workshop tool store on a wristband tap; other systems take WhatsApp orders in Afrikaans, track input stock across depots and agents, read delivery and weighbridge tickets, and turn seasonal labour registers into timesheets — built in Middelburg, for the Highveld and the Lowveld.",
+   answer="TruNrth Intelligence builds software and automation for farms, co-ops and agri-input suppliers in Mpumalanga and across South Africa. AgriPlan, our crop-planning system, puts every land on the map with its crop, cultivar, seed, fertiliser and chemicals, in Afrikaans or English; Oubaas runs the mixed cattle and crop farm — tasks, herd, lands, costs per section and the SARS diesel logbooks; ToolTag runs the workshop tool store on a wristband tap; other systems take WhatsApp orders in Afrikaans, track input stock across depots and agents, read delivery and weighbridge tickets, and turn seasonal labour registers into timesheets — built in Middelburg, for the Highveld and the Lowveld.",
    context="The work is rarely the farming. It's the paperwork around it: orders that arrive as WhatsApp messages at night, stock counted in three places, tickets in a shoebox, and seasonal timesheets added up by hand."),
  "logistics-distribution": dict(
    answer="TruNrth Intelligence builds depot, dispatch and distribution software for South African logistics businesses, from Middelburg, Mpumalanga. Systems capture orders from WhatsApp, reserve stock, generate delivery notes, turn confirmed deliveries into invoices and reconcile every depot on one screen.",
@@ -552,6 +583,7 @@ RELATED = {
  "signet": ["ai-document-data-extraction-business", "automate-data-entry-between-systems"],
  "rick": ["ai-document-data-extraction-business", "quote-to-invoice-construction-supplier"],
  "agriplan": ["whatsapp-order-automation-south-africa", "ai-document-data-extraction-business", "ai-reporting-dashboard-automation"],
+ "oubaas": ["ai-document-data-extraction-business", "ai-reporting-dashboard-automation", "whatsapp-order-automation-south-africa"],
  "tooltag": ["automate-data-entry-between-systems", "ai-reporting-dashboard-automation"],
  "prime": ["ai-document-data-extraction-business", "automate-data-entry-between-systems", "ai-meeting-minutes-afrikaans-english"],
  "agriculture": ["whatsapp-order-automation-south-africa", "delivery-note-reconciliation-automation", "how-to-start-automating-my-business"],

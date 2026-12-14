@@ -14,6 +14,8 @@ HYPE = ["revolutionary", "seamless", "unlock", "harness", "empower", "game-chang
 def text(s): return html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s))).strip()
 
 problems, placeholders = 0, []
+if not glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True):
+    sys.exit(f"No pages found in {SITE} — did the build run? (expected <out-folder>/site/*.html)")
 for f in sorted(glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True)):
     rel = os.path.relpath(f, SITE); s = open(f, encoding="utf-8").read(); issues = []
     body = re.sub(r"<script.*?</script>", "", s, flags=re.S); body = body[body.find("<body"):]
