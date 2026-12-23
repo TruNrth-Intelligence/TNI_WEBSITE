@@ -5,6 +5,8 @@
 | `source/` | Content (`_tools/content.py`), generator (`_tools/gen.py`), home template, CSS/JS, images. **Edit here.** |
 | `site/` | The built site, ready to upload to hosting (clean URLs). Includes blog, legal pages, sitemap, robots, icons. |
 | `preview/` | Single-file clickable preview of the whole site (open in a browser). |
+| `netlify.toml` | Netlify config: publishes `site/`, no build step, canonical redirects, cache headers. |
+| `source/static/` | Files copied into `site/` as-is (Google verification). |
 | `new-urls.txt` | URLs to submit in Google Search Console after deploy. |
 | `HANDOVER.md` | Design decisions, structure, SEO/AEO notes, open items. |
 
@@ -15,7 +17,7 @@ python3 source/_tools/gen.py source out      # → out/site (deploy) and out/dem
 python3 source/_tools/check.py out/site      # link/asset/schema check
 ```
 
-Then copy `out/site/*` over `site/` (keep `site/blog`, `site/legal.html`, `site/paia.html`, `site/privacy.html`, icons and `sitemap.xml`, which are not generated).
+Then copy `out/site/*` over `site/` and `source/static/*` into `site/` (keep `site/blog`, `site/legal.html`, `site/paia.html`, `site/privacy.html`, icons and `sitemap.xml`, which are not generated).
 
 ## Adding a system
 

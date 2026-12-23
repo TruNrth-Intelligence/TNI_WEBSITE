@@ -1,0 +1,32 @@
+# TruNrth Intelligence — Netlify configuration
+# The site is pre-built and committed in site/. No build step on Netlify.
+
+[build]
+  publish = "site"
+  command = ""
+
+# Canonical clean URLs: a request for page.html redirects to /page.
+# (Netlify serves /page from page.html on its own; google-site-verification is untouched.)
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+
+# Old single-page site links
+[[redirects]]
+  from = "/#systems"
+  to = "/systems"
+  status = 301
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
