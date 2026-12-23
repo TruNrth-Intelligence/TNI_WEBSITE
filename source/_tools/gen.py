@@ -450,7 +450,7 @@ def home_page():
     main = main.replace('href="/#contact" data-open-modal', 'href="/contact" data-open-modal')
     main = main.replace('<a class="btn btn-light" href="#systems">See the systems</a>', '<a class="btn btn-light" href="/systems/">See the systems</a>')
     return h + '<body>\n<a class="skip-link" href="#main">Skip to content</a>\n' + \
-        src[src.index('<!-- Portal intro'):src.index('<header class="nav')] + nav("home") + "\n" + main + "\n" + tail(home=True)
+        nav("home") + "\n" + main + "\n" + tail(home=True)
 
 # ───────────────────────── section pages: /systems/, /industries/, /how-it-works ─────────────────────────
 HOME_SRC = open(os.path.join(SRC, "index.html"), encoding="utf-8").read()
