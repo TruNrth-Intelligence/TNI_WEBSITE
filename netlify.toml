@@ -11,156 +11,187 @@
   from = "/about.html"
   to = "/about"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/business-automation-mpumalanga.html"
   to = "/business-automation-mpumalanga"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/contact.html"
   to = "/contact"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/how-it-works.html"
   to = "/how-it-works"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/index.html"
   to = "/"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/legal.html"
   to = "/legal"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/paia.html"
   to = "/paia"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/privacy.html"
   to = "/privacy"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/software-development-middelburg.html"
   to = "/software-development-middelburg"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/accounting-practices.html"
   to = "/industries/accounting-practices"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/agriculture.html"
   to = "/industries/agriculture"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/financial-advisers.html"
   to = "/industries/financial-advisers"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/hospitality.html"
   to = "/industries/hospitality"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/index.html"
   to = "/industries"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/logistics-distribution.html"
   to = "/industries/logistics-distribution"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/manufacturing.html"
   to = "/industries/manufacturing"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/medical-practices.html"
   to = "/industries/medical-practices"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/mining-construction.html"
   to = "/industries/mining-construction"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/industries/retail-wholesale.html"
   to = "/industries/retail-wholesale"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/agriplan.html"
   to = "/systems/agriplan"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/aria.html"
   to = "/systems/aria"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/cobi.html"
   to = "/systems/cobi"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/index.html"
   to = "/systems"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/matty.html"
   to = "/systems/matty"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/ora.html"
   to = "/systems/ora"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/oubaas.html"
   to = "/systems/oubaas"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/prime.html"
   to = "/systems/prime"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/rasie.html"
   to = "/systems/rasie"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/rick.html"
   to = "/systems/rick"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/signet.html"
   to = "/systems/signet"
   status = 301
+  force = true
 
 [[redirects]]
   from = "/systems/tooltag.html"
   to = "/systems/tooltag"
   status = 301
+  force = true
 
 # Old single-page site links
 [[redirects]]
