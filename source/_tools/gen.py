@@ -120,9 +120,17 @@ FOOT = '''<footer class="footer" data-nav="dark">
       <li><a href="/about">About</a></li>
       <li><a href="/blog/">Insights</a></li>
       <li><a href="/contact">Contact</a></li>
-      <li><a href="/software-development-middelburg">Software development in Middelburg</a></li>
-      <li><a href="/business-automation-mpumalanga">Business automation in Mpumalanga</a></li>
       <li><a href="/#faq">FAQ</a></li>
+      <li class="break" aria-hidden="true"></li>
+      <li><a href="/custom-software-development-south-africa">Custom software development</a></li>
+      <li><a href="/business-systems-south-africa">Business management systems</a></li>
+      <li><a href="/business-automation-mpumalanga">Business automation</a></li>
+      <li><a href="/ai-automation-middelburg">AI automation</a></li>
+      <li class="break" aria-hidden="true"></li>
+      <li><a href="/software-development-middelburg">Middelburg</a></li>
+      <li><a href="/software-company-witbank-emalahleni">Witbank / eMalahleni</a></li>
+      <li><a href="/software-company-secunda">Secunda</a></li>
+      <li><a href="/software-company-nelspruit-mbombela">Nelspruit / Mbombela</a></li>
       <li class="break" aria-hidden="true"></li>
       <li class="dim"><a href="/privacy">Privacy Policy</a></li>
       <li class="dim"><a href="/paia">PAIA Manual</a></li>
@@ -205,7 +213,16 @@ def crumbs_html(trail):
 ORG_NODE = {"@type": "Organization", "@id": ORG, "name": "TruNrth Intelligence", "url": SITE + "/",
             "email": "admin@trunrth.co.za", "telephone": "+27823030857",
             "address": {"@type": "PostalAddress", "addressLocality": "Middelburg", "addressRegion": "Mpumalanga", "addressCountry": "ZA"},
-            "sameAs": ["https://www.linkedin.com/company/trunrth-intelligence"]}
+            "sameAs": ["https://www.linkedin.com/company/trunrth-intelligence", "https://github.com/TruNrth-Intelligence"],
+            "logo": {"@type": "ImageObject", "url": SITE + "/logo.png"}, "image": SITE + "/og-image.png",
+            "slogan": "Intelligence for the Visionary", "foundingLocation": {"@type": "Place", "name": "Middelburg, Mpumalanga, South Africa"},
+            "contactPoint": [{"@type": "ContactPoint", "telephone": "+27823030857", "email": "admin@trunrth.co.za", "contactType": "sales",
+                              "areaServed": "ZA", "availableLanguage": ["en", "af"]}],
+            "areaServed": [{"@type": "State", "name": "Mpumalanga"}, {"@type": "State", "name": "Gauteng"}, {"@type": "Country", "name": "South Africa"}],
+            "knowsAbout": ["Custom software development", "Business process automation", "AI automation", "Business management systems",
+                           "WhatsApp order automation", "Document data extraction", "Farm management software", "Depot and distribution software",
+                           "Practice management software", "Workshop tool-store control"],
+            "knowsLanguage": ["en", "af"]}
 
 def sys_card(k, delay="", lazy=True):
     s = SYSTEMS[k]
@@ -825,6 +842,153 @@ LOCAL = {
         ("Do I need to replace my accounting or existing software?", "Usually not. We connect to what you already run — accounting packages, spreadsheets, messaging platforms, legacy systems — rather than forcing a rip-and-replace."),
         ("How quickly do we see a result?", "We automate the highest-value process first and get it live before expanding, so you see the effect on one real bottleneck early rather than waiting for a full system."),
         ("Is my data safe?", "Yes. We build with access control, encryption in transit and data minimisation from the start, and process personal information in line with POPIA.")]),
+ "ai-automation-middelburg": dict(
+   crumb="AI automation in Middelburg",
+   title="AI Automation Company in Middelburg, Mpumalanga | TruNrth",
+   desc="AI automation for businesses in Middelburg and Mpumalanga: documents read, orders captured, meetings minuted, reports written. Built by a local company.",
+   service="AI automation",
+   eyebrow="AI automation · Middelburg, Mpumalanga",
+   h1="AI automation in Middelburg",
+   lead="We build AI automation for businesses in Middelburg, Witbank, Secunda and across Mpumalanga — AI where it reads, listens and writes better than a person retyping, and plain software everywhere else.",
+   h2="Practical AI, built into the software you run on",
+   body="AI automation is not a chatbot bolted onto your website. In our systems AI does the specific jobs it is good at: reading a handwritten delivery note, turning a WhatsApp voice note into an order, transcribing a meeting in Afrikaans and English, pulling the fields off a supplier invoice, drafting the weekly report from your own numbers. Everything around that — prices, stock, approvals, the ledger — runs on exact rules and your data, never on a model's guess. That is why our clients trust the output: a person checks what matters, and nothing is sent or filed on its own. We are based in Middelburg, so discovery happens at your depot, plant or practice, and the system is built around how your team already works.",
+   items=["Invoice, delivery note and statement data extraction", "WhatsApp and email order capture into your system", "Meeting transcription and minutes (Afrikaans / English)",
+          "Reading forms, contracts and correspondence into records", "Reports and summaries written from your own data", "Assistants that answer from your company documents",
+          "Photo and voice-note capture from the field", "Human-in-the-loop checks before anything is sent"],
+   band=("What AI should and should not do", "Our rule for every system", [
+     ("AI for reading, listening, writing", "Handwriting, voice notes, scanned PDFs, long email threads — the unstructured inputs that used to need a person to retype them.", None),
+     ("Rules for money and stock", "Prices, VAT, quantities, approvals and ledgers run on exact logic and your own data. A model never decides a number.", None),
+     ("A person before anything leaves", "Every system prepares; a person presses send. The record shows who checked what, and when.", None)]),
+   steps=("How an AI automation project runs", [("Find the retyping", "We look for the places where a person reads something and types it somewhere else. That is where AI pays back first."),
+                          ("Prove it on your documents", "Before we build, we run your real invoices, notes or recordings through the approach and show you the accuracy."),
+                          ("Build the guard rails", "Confidence thresholds, blank-if-unsure fields, and a review queue — so the system is useful on day one and trusted by month three."),
+                          ("Connect it", "The output lands in the tools you already run: accounting, stock, CRM, spreadsheets, WhatsApp."),
+                          ("Measure the hours", "We track the admin hours the system removes, because that is the only number that justifies it.")]),
+   faq=[("What is AI automation for a small or mid-sized business?", "It is software that uses AI for the parts of admin that need reading, listening or writing — extracting invoice data, capturing orders from WhatsApp, minuting meetings, drafting reports — and exact rules for everything else. TruNrth Intelligence builds these systems for businesses in Middelburg and across Mpumalanga and South Africa."),
+        ("Is AI accurate enough to trust with invoices and orders?", "For reading documents and messages, yes — and where the model is unsure the field is left blank and flagged for a person rather than guessed. Totals, VAT and stock are never calculated by AI; they run on rules and your data."),
+        ("Does it work in Afrikaans?", "Yes. Our meeting-minutes system transcribes Afrikaans and English in the same meeting, and our capture systems read Afrikaans WhatsApp messages, voice notes and documents."),
+        ("Is my data used to train AI models?", "No. Your documents and data are processed to do your job and stored on your own account. We do not use client data to train models, and we process personal information in line with POPIA."),
+        ("How much does AI automation cost in South Africa?", "It depends on the process, not the technology. We price against the admin hours a system removes and get the first process live quickly so the payback is visible early. Tell us what is being retyped and we will give you an honest estimate."),
+        ("Do you serve businesses outside Middelburg?", "Yes. We work with businesses in Witbank, Secunda, Nelspruit, Gauteng and across South Africa. Discovery and go-live are on site where it matters; the rest is remote.")]),
+ "custom-software-development-south-africa": dict(
+   crumb="Custom software development",
+   title="Custom Software Development Company, South Africa | TruNrth",
+   desc="Custom software development for South African businesses: operational systems, web applications, integrations and automation, built around how you work.",
+   service="Custom software development",
+   eyebrow="Custom software · South Africa",
+   h1="Custom software development for South African businesses",
+   lead="We design and build bespoke business software — operational systems, web applications, integrations and automation — for companies across South Africa, from our base in Middelburg, Mpumalanga.",
+   h2="Software built around your process, not a template",
+   body="Off-the-shelf software makes your business fit its screens. Custom software starts from how your orders, jobs, stock, clients and money actually move, and builds the system around that. We have built eleven systems this way — depot and distribution, crop planning, farm management, meeting minutes, accounting practice management, quarry operations, project finance, tool-store control, financial-adviser practice management, procurement and timesheets — each designed for one business first. We build in modern web technology (TypeScript front ends, Python and SQL back ends), use AI where it does a job better than a person retyping, connect to the tools you already run, and hand over documented software.",
+   items=["Operational systems (orders, stock, dispatch, jobs, costing)", "Web applications and client portals", "Mobile-friendly field capture (WhatsApp, photos, voice notes)",
+          "Integrations with accounting, payroll and existing software", "Document and data extraction with AI", "Dashboards and reporting from your own data",
+          "Bilingual systems (Afrikaans / English)", "Hosting, monitoring and ongoing development"],
+   band=("What we have built", "Eleven systems built", [
+     ("Operations", "RASIE runs a multi-depot distribution business from WhatsApp order to invoice. ORA runs quarry loads, weighbridge tickets and diesel. ToolTag runs the workshop tool store on a wristband tap.", "logistics-distribution"),
+     ("Farming", "AgriPlan puts 597 lands on the map with crop, cultivar, seed, fertiliser and chemicals. Oubaas runs a mixed cattle and crop farm — tasks, herd, costs and SARS diesel logbooks.", "agriculture"),
+     ("Practices", "ARIA runs a multi-branch accounting practice. PRIME runs a financial adviser's compliance dates, forms and record of work. MATTY turns meetings into minutes in Afrikaans and English.", "accounting-practices")]),
+   steps=("How we build", [("Discover", "On site, watching the real work. We map every hand-off and every re-type before we design anything."),
+                          ("Model", "Data, rules and decisions written in plain language first, then as architecture you can read."),
+                          ("Engineer", "Short cycles. You use working software early and steer it."),
+                          ("Integrate", "Data entered once, flowing to accounting, stock, payroll and the tools you already use."),
+                          ("Operate", "We host, monitor and keep building once the first process is paying for itself.")]),
+   faq=[("What is custom software development?", "Custom software development is designing and building software for one business's specific process, rather than configuring a generic product. TruNrth Intelligence builds custom operational systems, web applications and automation for South African businesses from Middelburg, Mpumalanga."),
+        ("When does custom software make sense instead of an off-the-shelf product?", "When the product makes you change how you work, when you are running three products plus spreadsheets to cover one process, or when the admin cost of the gaps between tools is bigger than the cost of building one system that fits. If an existing product genuinely fits, we will tell you."),
+        ("How long does custom software take to build?", "It depends on the scope, and we give a timeline after discovery. We get one process live and proving its value before we expand, rather than building everything before you see anything."),
+        ("What does custom software development cost in South Africa?", "It is priced per project against the process it replaces, not per seat. We give an estimate after discovery and measure the result in admin hours removed."),
+        ("Who owns the software?", "The system is built for your business, documented and handed over; ownership and licensing terms are agreed in the project contract."),
+        ("Which technologies do you use?", "TypeScript and modern web front ends, Python services and SQL databases, with AI used for reading documents, messages and recordings. We choose the stack to fit the problem."),
+        ("Do you work with businesses outside Mpumalanga?", "Yes. We build for businesses across South Africa. Discovery and go-live are on site; development and support are remote.")]),
+ "business-systems-south-africa": dict(
+   crumb="Business management systems",
+   title="Business Management Systems for SMEs, South Africa | TruNrth",
+   desc="Business management systems for South African SMEs: orders, stock, jobs, costing, clients and reporting in one system built around your operation.",
+   service="Business management systems",
+   eyebrow="Business systems · South Africa",
+   h1="Business management systems that fit the business",
+   lead="One system for orders, stock, jobs, costs, clients and reporting — built for your operation instead of a generic ERP you have to bend your business around.",
+   h2="Everything your business runs on, in one place",
+   body="Most South African SMEs run on an accounting package plus a dozen spreadsheets, a WhatsApp group and someone's memory. A business management system replaces the spreadsheets and the memory: orders, quotes, jobs, stock, deliveries, costs, clients, staff hours and the reports that come from them, in one place, with the accounting package still doing the accounts. The big ERPs do this for corporates at corporate prices and with corporate complexity. We build the same thing for one business at a time — only the modules you need, in the language your team speaks, connected to what you already have.",
+   items=["Orders and quoting", "Stock, stores and reorder levels", "Jobs, sites and job costing",
+          "Deliveries, dispatch and proof of delivery", "Client and supplier registers", "Timesheets, overtime and payroll preparation",
+          "Approvals and procurement", "Live dashboards and month-end reporting"],
+   band=("Built for the way SA businesses run", "What makes our systems different", [
+     ("Only the modules you need", "A distribution business and a farm do not need the same system. We build the parts that move your business and leave out the rest.", None),
+     ("Your accounting stays", "Sage, Xero, Pastel or QuickBooks keep doing the accounts. The system feeds them clean data instead of replacing them.", None),
+     ("Works where your people are", "WhatsApp, photos, voice notes, a tablet at the store door, a kiosk in the yard — capture happens where the work happens, in Afrikaans or English.", None)]),
+   steps=None,
+   faq=[("What is a business management system?", "It is software that runs a business's day-to-day operations — orders, stock, jobs, costs, clients, staff and reporting — in one place. It sits beside the accounting package rather than replacing it. TruNrth Intelligence builds these systems for South African SMEs from Middelburg, Mpumalanga."),
+        ("Is this an ERP?", "It does what an SME actually needs from an ERP, without the licence fees, consultants and modules you will never use. Each system is built for one business's operation."),
+        ("Can it connect to Sage, Xero or Pastel?", "Yes. Our systems feed accounting packages with invoices, payments and stock movements so the books stay correct without double capture."),
+        ("What if my business is small?", "Then the system is small. We start with the one process that costs the most time — order capture, stock, job costing — and expand only when it is paying for itself."),
+        ("Does it work offline or with load shedding?", "Capture apps queue movements and sync when the connection returns, and the system is hosted off site so a power cut at the office does not take it down."),
+        ("How is it priced?", "Per project against the process it replaces, with an estimate after discovery, plus hosting and support.")]),
+ "software-company-witbank-emalahleni": dict(
+   crumb="Software company in Witbank",
+   title="Software Company in Witbank (eMalahleni) | TruNrth Intelligence",
+   desc="Software development and automation for businesses in Witbank and eMalahleni: mining supply, industrial, logistics and professional firms. Based nearby in Middelburg.",
+   service="Custom software development",
+   eyebrow="Software development · Witbank / eMalahleni",
+   h1="Software development for Witbank and eMalahleni businesses",
+   lead="We build custom software and automation for companies in Witbank and eMalahleni — mining supply, industrial services, logistics, engineering and professional practices — from our base in Middelburg, just down the N4.",
+   h2="Software for the businesses that keep the coalfields running",
+   body="Witbank runs on supply chains: parts, plant, diesel, people and paperwork moving between suppliers, contractors and mines. The paperwork is where the time goes — delivery notes, weighbridge tickets, job cards, site registers, timesheets, quotes, invoices — and most of it is captured by hand two or three times. We build systems that capture it once and carry it through to invoicing, costing and the accounts. We are in Middelburg, so we come to your yard, workshop or office for discovery and rollout, and you get a system built around how your business actually works.",
+   items=["Delivery note and weighbridge reconciliation", "Job cards, site registers and plant hours", "Quotes, orders and invoicing without retyping",
+          "Workshop and tool-store control", "Timesheets, overtime and payroll preparation", "Procurement and approvals",
+          "Stock across stores and sites", "Dashboards for owners and site managers"],
+   band=("Industries around eMalahleni we build for", "Where it pays off", [
+     ("Mining supply & industrial services", "Delivery notes, weighbridge tickets and site paperwork reconcile themselves. Quotes become orders become invoices without retyping.", "mining-construction"),
+     ("Logistics & transport", "Orders arrive on WhatsApp or email and get priced, dispatched and invoiced from one screen. Proof of delivery captured in the field.", "logistics-distribution"),
+     ("Engineering & workshops", "Job costing, tool custody, consumables and plant hours tracked as they happen, not reconstructed at month-end.", "manufacturing")]),
+   steps=None,
+   faq=[("Do you work with businesses in Witbank?", "Yes. TruNrth Intelligence is based in Middelburg, next door to Witbank and eMalahleni, and builds software for mining supply, industrial, logistics and professional businesses across the area. We come on site for discovery and go-live."),
+        ("What kind of software do you build for mining supply companies?", "Systems that remove the paperwork: delivery note and weighbridge reconciliation, job cards and site registers, quoting and invoicing, timesheets, tool and stock control, and dashboards for owners and site managers."),
+        ("Can you integrate with the software we already use?", "Yes. We connect to Sage, Pastel, Xero and other accounting packages, payroll systems, spreadsheets and WhatsApp, so data is captured once and flows everywhere it is needed."),
+        ("How quickly can we see a result?", "We get one process live first — usually the one costing the most hours — and expand from there once it is paying for itself.")]),
+ "software-company-secunda": dict(
+   crumb="Software company in Secunda",
+   title="Software Company in Secunda, Mpumalanga | TruNrth Intelligence",
+   desc="Custom software and automation for businesses in Secunda, Evander, Trichardt and Bethal: contractors, industrial suppliers, farms and practices. From Middelburg, Mpumalanga.",
+   service="Custom software development",
+   eyebrow="Software development · Secunda",
+   h1="Software development for Secunda businesses",
+   lead="We build custom business software and automation for contractors, industrial suppliers, farms and professional practices in Secunda, Evander, Trichardt and Bethal — from our base in Middelburg, Mpumalanga.",
+   h2="Built for contractors, suppliers and farms on the Highveld",
+   body="Secunda's businesses serve one of the biggest industrial sites in the country and the farms and towns around it. That means contracts with exacting paperwork — job cards, safety files, timesheets, progress claims — alongside the ordinary admin of quoting, invoicing and stock. We build systems that capture this once and carry it through, for contractors, industrial suppliers, transport companies, maize and cattle farms and the accounting and medical practices that serve them. We are based in Middelburg and come on site for discovery and rollout.",
+   items=["Job cards, timesheets and progress claims", "Quoting, orders and invoicing", "Procurement and approvals",
+          "Stock, stores and tool control", "Farm planning, herd and land records", "Practice management for accountants and advisers",
+          "Document and invoice data extraction", "Reporting for owners and managers"],
+   band=("Who we build for around Secunda", "Where it pays off", [
+     ("Contractors & industrial suppliers", "Job cards, timesheets and claims captured once; quotes become invoices without retyping; approvals on a phone.", "mining-construction"),
+     ("Farms", "AgriPlan for crop planning on the map; Oubaas for the mixed farm — tasks, herd, costs and SARS diesel logbooks.", "agriculture"),
+     ("Professional practices", "Accounting and adviser practices with SARS correspondence, deadlines, FICA dates and client records handled by the system.", "accounting-practices")]),
+   steps=None,
+   faq=[("Do you work with businesses in Secunda?", "Yes. TruNrth Intelligence builds software for businesses in Secunda, Evander, Trichardt, Bethal and the surrounding Highveld from Middelburg, Mpumalanga, with on-site discovery and go-live."),
+        ("What do you build for contractors?", "Job cards, timesheets and overtime, progress claims, quoting and invoicing, procurement and approvals, and tool and stock control — captured once and carried through to the accounts."),
+        ("Do you build farm software?", "Yes. AgriPlan plans crops land by land on the map; Oubaas runs a mixed cattle and crop farm, including both SARS diesel logbooks. Both work in Afrikaans and English."),
+        ("How does pricing work?", "Per project against the process it replaces, with an estimate after discovery, plus hosting and support.")]),
+ "software-company-nelspruit-mbombela": dict(
+   crumb="Software company in Nelspruit",
+   title="Software Company in Nelspruit (Mbombela) | TruNrth Intelligence",
+   desc="Custom software and automation for businesses in Nelspruit, Mbombela and the Lowveld: agriculture, hospitality, logistics, retail and practices. Built in Mpumalanga.",
+   service="Custom software development",
+   eyebrow="Software development · Nelspruit / Mbombela",
+   h1="Software development for Nelspruit and the Lowveld",
+   lead="We build custom business software and automation for farms, packhouses, lodges, distributors, retailers and professional practices in Nelspruit, Mbombela, White River and the Lowveld — a Mpumalanga company serving Mpumalanga businesses.",
+   h2="Software for the Lowveld's farms, lodges and distributors",
+   body="The Lowveld's businesses are seasonal, spread out and run on the phone: citrus and macadamia farms, packhouses, lodges and restaurants, fuel and food distributors, retailers, and the accountants and doctors who serve them. The admin follows the same pattern everywhere — orders on WhatsApp, stock in a notebook, bookings in a diary, costs in a shoebox. We build systems that capture it once, in Afrikaans or English, from the field, the kitchen or the front desk. We are based in Middelburg and travel to Nelspruit for discovery and rollout; the rest is remote.",
+   items=["Crop planning and farm management", "Order capture from WhatsApp and email", "Stock, deliveries and proof of delivery",
+          "Bookings, confirmations and reminders", "Quoting, invoicing and costing", "Practice management for accountants and advisers",
+          "Document and invoice data extraction", "Dashboards and reporting"],
+   band=("Who we build for in the Lowveld", "Where it pays off", [
+     ("Agriculture & packhouses", "Every land on the map with its crop, inputs and programme; stock checked against the plan; printed packs per farm manager.", "agriculture"),
+     ("Hospitality", "Bookings, confirmations, reminders, stock and supplier orders handled by the system so the front desk looks after guests.", "hospitality"),
+     ("Distribution & retail", "Orders from WhatsApp priced, invoiced and dispatched; stock and reorder points that trigger themselves.", "logistics-distribution")]),
+   steps=None,
+   faq=[("Do you work with businesses in Nelspruit?", "Yes. TruNrth Intelligence builds software for businesses in Nelspruit, Mbombela, White River and the Lowveld from Middelburg, Mpumalanga. We travel for discovery and go-live and support remotely."),
+        ("Do you build software for farms and packhouses?", "Yes. AgriPlan plans crops land by land on the map with seed, fertiliser and chemical programmes and checks the store against the plan. We also build order, stock and dispatch systems for packhouses and distributors."),
+        ("Can you automate bookings for a lodge or restaurant?", "Yes. Booking confirmations, reminders, deposits, stock and supplier orders can all be handled by the system, connected to the channels and accounting you already use."),
+        ("Is the software available in Afrikaans?", "Yes. Our systems switch between Afrikaans and English, including printed reports and WhatsApp capture.")]),
 }
 
 def local_page(slug):
