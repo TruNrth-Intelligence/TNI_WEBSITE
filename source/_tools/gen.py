@@ -167,7 +167,6 @@ def modal(focus=""):
 
 def tail(home=False, with_modal=True):
     s = FOOT + (modal() if with_modal else "") + '<script src="/assets/js/site.js" defer></script>\n'
-    if home: s += '<script src="/assets/js/intro.js" defer></script>\n'
     return s + "</body>\n</html>\n"
 
 def faq_block(items, title='Questions about <em>{}</em>', subject="", extra=""):
