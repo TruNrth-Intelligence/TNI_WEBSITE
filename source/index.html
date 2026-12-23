@@ -3,10 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>/* intro plays on first arrival (per tab) and on refresh — not when coming back to home from another page */
-(function(){var d=document.documentElement;d.classList.add('js');try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0];
-var reload=n?n.type==='reload':(performance.navigation&&performance.navigation.type===1);
-if(sessionStorage.getItem('tn_seen')&&!reload)d.classList.add('no-intro');}catch(e){}})();</script>
+<script>document.documentElement.classList.add('js')</script>
 <title>Business Software & Automation in Mpumalanga | TruNrth</title>
 <meta name="description" content="TruNrth Intelligence builds bespoke business software and automation in Middelburg, Mpumalanga, for South African depots, farms, practices and sites.">
 <link rel="canonical" href="https://www.trunrth.co.za/">
@@ -365,12 +362,6 @@ if(sessionStorage.getItem('tn_seen')&&!reload)d.classList.add('no-intro');}catch
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Portal intro: overlay only. The page is already rendered beneath it; three.js loads async; 6.5 s JS failsafe + 8 s CSS failsafe. -->
-<div class="intro" id="intro" aria-hidden="true">
-  <canvas id="intro-canvas"></canvas>
-  <div class="intro-cap" id="intro-cap">Assembling</div>
-  <button type="button" class="intro-skip" id="intro-skip">Skip ↗</button>
-</div>
 
 <header class="nav over-dark" id="top">
   <a class="logo" href="/" aria-label="TruNrth Intelligence — home">
@@ -810,6 +801,5 @@ if(sessionStorage.getItem('tn_seen')&&!reload)d.classList.add('no-intro');}catch
 </div>
 
 <script src="/assets/js/site.js" defer></script>
-<script src="/assets/js/intro.js" defer></script>
 </body>
 </html>
